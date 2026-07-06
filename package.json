@@ -1,0 +1,44 @@
+{
+  "name": "fastq-lens",
+  "version": "1.0.0",
+  "description": "Desktop FASTQ quality-control app",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "npm run build && electron dist/index.js",
+    "dev": "concurrently \"tsc --watch\" \"wait-on dist/index.js && electron dist/index.js\"",
+    "package": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "concurrently": "^8.2.2",
+    "electron": "^27.3.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.fastqlens.app",
+    "productName": "FastQ Lens",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
